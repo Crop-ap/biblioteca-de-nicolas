@@ -457,7 +457,7 @@ function vHoy(){
   <section><div class="row" style="margin-bottom:8px"><h3 class="grow">${s?plural(s,'día seguido','días seguidos')+' leyendo':'Tu semana de lectura'}</h3></div><div class="days">${['L','M','X','J','V','S','D'].map((l,i)=>{const d=shift(T,i-wd),y=days.has(d);return `<div class="${y?'y':''} ${i===wd?'h':''}">${l}<i aria-label="${nice(d)}${y?', leíste':''}">${local(d).getDate()}</i></div>`}).join('')}</div></section>
   <section>${b?`<div class="card"><div class="cur">${cover(b,'button',`data-a="book" data-id="${esc(b.id)}"`)}<div><p class="soft">${c?'Leyendo ahora':done?'Sigue en tu lista':'El primero del año'}</p><h2 style="margin:3px 0 4px;font-size:24px">${esc(b.title)}</h2><p class="soft">${esc(b.author)}</p>${c?`<div class="bar" style="margin:14px 0 6px"><i style="width:${pct(c)}%"></i></div><p class="soft">Página ${c.page||0}${c.pages?' de '+c.pages:''}</p>`:''}</div></div>
    <div class="row" style="margin-top:18px">${c?`<button class="btn grow" data-a="go" data-id="${esc(c.id)}">${timer()?'Volver a la sesión':'Leer ahora'}</button><button class="btn" style="background:var(--bg);color:var(--ink)" data-a="page" data-id="${esc(c.id)}">Anotar página</button>`:`<button class="btn grow" data-a="start" data-id="${esc(b.id)}">Empezar este libro</button>${conf().plain?'':`<button class="btn" style="background:var(--bg);color:var(--ink)" data-a="pasillo">Elegir otro</button>`}`}</div></div>`:`<div class="card"><h2>${D.books.length?'No te queda nada pendiente':'Tu biblioteca está vacía'}</h2><button class="btn" style="margin-top:14px" data-a="edit">Agregar libro</button></div>`}</section>
-  <section><div class="row"><h3 class="grow">Meta de hoy</h3><button class="link" data-a="conf">Ajustar</button></div><div class="bar" style="height:12px;border-radius:6px"><i style="border-radius:6px;width:${Math.min(100,m/g*100)}%"></i></div><p class="soft" style="margin-top:7px">${m>=g?`Leíste ${span(m)}. Lo demás es por gusto.`:`${span(m)} de ${span(g)}`}</p></section>
+  <section><div class="row"><h3 class="grow">Meta de hoy</h3><button class="link" data-a="conf">Ajustar</button></div><div class="bar" style="height:12px;border-radius:6px"><i style="border-radius:6px;width:${Math.min(100,m/g*100)}%"></i></div><p class="soft" style="margin-top:7px">${m>=g?`Leíste ${span(m)}. Lo demás es por gusto.`:`${span(m)} de ${span(g)}`}</p></section>${unete()}
   <section><details class="tip" id="tip" ${tipOpen||ai?'open':''}><summary><span class="soft">Consejo</span><b>${esc(t[1])}</b></summary><p>${esc(t[2])}</p>${ai?'<p id="ai" style="white-space:pre-wrap;margin-top:14px;font-family:var(--read)"></p>':''}<div class="row" style="gap:0 24px;margin-top:8px"><button class="link" data-a="tip">Otro consejo</button>${sample?`<button class="link" data-a="ai" ${busy?'disabled':''}>${busy?'Claude está pensando':'Uno a mi medida'}</button>`:''}</div></details></section>
   ${q.length?`<section style="overflow:hidden"><h3 style="margin-bottom:12px">Lo que sigue</h3><div class="hs">${q.map(cardOf).join('')}</div></section>`:''}`;
   if(ai)$('#ai').textContent=ai;$('#tip').ontoggle=e=>tipOpen=e.target.open;
@@ -554,7 +554,7 @@ const SHEETS={
       if(await save(async()=>{const ord=sorted().filter(x=>x.id!==k);ord.splice(Math.max(0,v.order-1),0,{id:k});for(const[i,x]of ord.entries())if(x.id!==k&&x.order!==i+1)await db.doc('books/'+x.id).update({order:i+1});v.order=ord.findIndex(x=>x.id===k)+1;await db.doc('books/'+k).set(v)},'Libro guardado'))close()}}},
   note(id,nid){const n=nid&&D.notes.find(x=>x.id===nid)||{book:id||current()?.id||next()?.id,kind:'frase',page:id&&book(id)?.page||current()?.page||''};return{h:head(nid?'Editar nota':'Nueva nota')+area('tx','Texto',n.text,'Copia la frase o escribe tu idea')+`<div class="two"><label>Tipo<select id="ki">${Object.entries(KIND).map(([k,l])=>`<option value="${k}" ${k===n.kind?'selected':''}>${l}</option>`).join('')}</select></label>${inp('np','Página',n.page||'',N)}</div><label>Libro<select id="bk">${sorted().map(b=>`<option value="${esc(b.id)}" ${b.id===n.book?'selected':''}>${esc(b.title)}</option>`).join('')}</select></label>`+foot('Guardar nota')+(nid?`<button type="button" class="btn bad" data-a="rmnote" data-id="${esc(nid)}">Borrar nota</button>`:''),
     async ok(){const t=val('tx');if(!t)return fail('Escribe algo primero');const v={...n,text:t,kind:val('ki'),page:num(val('np')),book:val('bk'),at:n.at||Date.now()};delete v.id;if(await save(()=>db.doc('notes/'+(nid||uid())).set(v),'Guardado en el cuaderno'))close()}}},
-  conf(){const c=conf();return{h:head('Tus metas')+inp('da','Minutos de lectura al día',c.daily,N)+inp('go','Libros en el año',goal(),N)+`<label style="display:flex;gap:12px;align-items:center"><input id="amb" type="checkbox" ${c.plain?'':'checked'} style="width:24px;height:24px;min-height:0;flex:none;accent-color:var(--red)">Que la app tome el mundo del libro que leo</label>`+foot('Guardar metas')+(localStore?'<div style="border-top:1px solid var(--line);padding-top:14px"><b>Tus datos</b><p class="soft">Viven solo en este dispositivo. Tu celular y tu iPad no los comparten. Guarda una copia de vez en cuando.</p><div class="two" style="margin-top:10px"><button type="button" class="btn alt" data-a="backup">Guardar copia</button><label class="btn alt" style="text-align:center;cursor:pointer">Restaurar<input id="restore" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;min-height:0;padding:0"></label></div></div>':'<div style="border-top:1px solid var(--line);padding-top:14px"><b>Traer mi progreso</b><p class="soft">Si leías en la versión de GitHub, abre allá Ajustar, toca Guardar copia y escoge aquí ese archivo. Reemplaza el avance de los libros que traiga.</p><label class="btn alt" style="display:block;text-align:center;cursor:pointer;margin-top:10px">Escoger archivo<input id="restore" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;min-height:0;padding:0"></label></div>'),async ok(){const d=num(val('da')),g=num(val('go'));if(!d||!g)return fail('Las dos metas deben ser mayores que cero');if(await save(()=>setMeta('ajustes',{...conf(),daily:d,goal:g,plain:!F('amb').checked}),'Metas actualizadas'))close()}}}
+  conf(){const c=conf();return{h:head('Tus metas')+inp('da','Minutos de lectura al día',c.daily,N)+inp('go','Libros en el año',goal(),N)+`<label style="display:flex;gap:12px;align-items:center"><input id="amb" type="checkbox" ${c.plain?'':'checked'} style="width:24px;height:24px;min-height:0;flex:none;accent-color:var(--red)">Que la app tome el mundo del libro que leo</label>`+foot('Guardar metas')+(localStore?'<div style="border-top:1px solid var(--line);padding-top:14px"><div id="nube">'+cuenta()+'</div><b style="display:block;margin-top:18px">Copia de respaldo</b><p class="soft">Un archivo con todo lo que llevas, por si algún día lo necesitas.</p><div class="two" style="margin-top:10px"><button type="button" class="btn alt" data-a="backup">Guardar copia</button><label class="btn alt" style="text-align:center;cursor:pointer">Restaurar<input id="restore" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;min-height:0;padding:0"></label></div></div>':'<div style="border-top:1px solid var(--line);padding-top:14px"><b>Traer mi progreso</b><p class="soft">Si leías en la versión de GitHub, abre allá Ajustar, toca Guardar copia y escoge aquí ese archivo. Reemplaza el avance de los libros que traiga.</p><label class="btn alt" style="display:block;text-align:center;cursor:pointer;margin-top:10px">Escoger archivo<input id="restore" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;min-height:0;padding:0"></label></div>'),async ok(){const d=num(val('da')),g=num(val('go'));if(!d||!g)return fail('Las dos metas deben ser mayores que cero');if(await save(()=>setMeta('ajustes',{...conf(),daily:d,goal:g,plain:!F('amb').checked}),'Metas actualizadas'))close()}}}
 };
 function open(name,...a){const s=SHEETS[name](...a);if(!s)return;sheet={name,a,ok:s.ok};const q=$('#dlg');s.u?q.dataset.u=s.u:delete q.dataset.u;$('#form').innerHTML=s.h;if(!q.open)q.showModal();const z=q.querySelector('.asoma>.esc');if(z){z.escala=.8;pintar(z,s.u,.8);vigia.observe(z)}$('#dlg').scrollTop=0}
 function close(){sheet=null;if($('#dlg').open)$('#dlg').close()}
@@ -604,15 +604,63 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
 /* ---------- Guardado en el celular (versión de GitHub) ---------- */
 const KEY='biblioteca-de-nicolas';let localStore=null;
 async function phoneDb(){
-  let S;const raw=localStorage.getItem(KEY);
-  if(raw)S=JSON.parse(raw);else{S={books:{},sessions:{},notes:{},meta:{}};const f=await fetch('./libros.json');if(!f.ok)throw 0;S.books=await f.json();localStorage.setItem(KEY,JSON.stringify(S))}
+  let S;const raw=localStorage.getItem(KEY),TIPOS=['books','sessions','notes','meta'];
+  const semilla=async()=>{const f=await fetch('./libros.json');if(!f.ok)throw 0;return f.json()};
+  if(raw)S=JSON.parse(raw);else{S={books:{},sessions:{},notes:{},meta:{}};S.books=await semilla();localStorage.setItem(KEY,JSON.stringify(S))}
   navigator.storage?.persist?.().catch(()=>{});
   const L={},copy=v=>JSON.parse(JSON.stringify(v)),fire=k=>(L[k]||[]).forEach(f=>f({docs:Object.entries(S[k]).map(([id,v])=>({id,data:()=>copy(v)}))}));
-  const put=(k,fn)=>{const old=copy(S[k]);fn();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){S[k]=old;throw{code:'quota_exceeded'}}fire(k)};
+  // S.t guarda cuándo cambió cada cosa. Solo existe desde que el dispositivo se une por primera vez.
+  const marca=c=>{if(S.t)S.t[c]=Math.max(Date.now(),(S.t[c]||0)+1)};
+  const put=(k,id,fn)=>{const old=JSON.stringify(S),c=k+'__'+id;fn();marca(c);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){S=JSON.parse(old);throw{code:'quota_exceeded'}}fire(k);subir(c)};
   addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){S=JSON.parse(e.newValue);Object.keys(L).forEach(fire)}});
-  localStore={dump:()=>JSON.stringify(S,null,1),load(t){const n=JSON.parse(t);for(const k of['books','sessions','notes','meta'])if(!n[k]||typeof n[k]!=='object')throw 0;localStorage.setItem(KEY,JSON.stringify(n));S=n;Object.keys(L).forEach(fire)}};
-  return{doc(p){const[k,id]=p.split('/');return{async set(v){put(k,()=>S[k][id]=copy(v))},async update(v){if(!S[k][id])throw{code:'invalid_argument'};put(k,()=>Object.assign(S[k][id],copy(v)))},async delete(){put(k,()=>delete S[k][id])}}},collection:k=>({onSnapshot(f){(L[k]??=[]).push(f);fire(k)}})};
+  localStore={dump:()=>{const{t,...r}=S;return JSON.stringify(r,null,1)},load(txt){const n=JSON.parse(txt);for(const k of TIPOS)if(!n[k]||typeof n[k]!=='object')throw 0;
+    const m={books:n.books,sessions:n.sessions,notes:n.notes,meta:n.meta},antes=TIPOS.flatMap(k=>Object.keys(S[k]).map(id=>k+'__'+id));if(S.t)m.t=S.t;localStorage.setItem(KEY,JSON.stringify(m));S=m;
+    const todo=new Set([...antes,...TIPOS.flatMap(k=>Object.keys(S[k]).map(id=>k+'__'+id))]);todo.forEach(marca);localStorage.setItem(KEY,JSON.stringify(S));Object.keys(L).forEach(fire);todo.forEach(subir)}};
+
+  /* ---------- La misma biblioteca en todos los dispositivos ---------- */
+  let M=null,oido=null,al=false;
+  const orden=v=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,orden(v[k])])):Array.isArray(v)?v.map(orden):v,igual=(a,b)=>JSON.stringify(orden(a))===JSON.stringify(orden(b));
+  const parte=c=>{const i=c.indexOf('__');return[c.slice(0,i),c.slice(i+2)]},mio=c=>{const[k,id]=parte(c);return S[k]?.[id]};
+  const avance=v=>!v?-1:({leido:2e6,leyendo:1e6}[v.status]||0)+(v.page||0)+(v.pages?.5:0); // en empate gana quien va más adelante
+  const decir=(e,x)=>{nube={...nube,e,...x};if($('#nube'))$('#nube').innerHTML=cuenta();if(tab==='hoy'&&got.size===4)render()};
+  const falla=e=>{console.warn(e);al=false;oido?.();oido=null;decir(e?.code==='permission-denied'?'ajena':'error')};
+  const subir=c=>{if(!M||!nube.u||!al||!S.t)return;const v=mio(c);M.escribir(nube.u,c,v===undefined?{t:S.t[c]||0,x:true}:{t:S.t[c]||0,j:JSON.stringify(v)}).catch(falla)};
+  async function primera(){ // lo que ya estaba antes de unirse vale 1, los libros sin tocar valen 0
+    if(S.t)return;const seed=await semilla();if(S.t)return;const t={};
+    for(const k of TIPOS)for(const[id,v]of Object.entries(S[k]))t[k+'__'+id]=k==='books'&&seed[id]&&igual(v,seed[id])?0:1;
+    for(const id in seed)if(!S.books[id])t['books__'+id]=1;
+    S.t=t;localStorage.setItem(KEY,JSON.stringify(S))}
+  function juntar(docs){
+    const otros=new Map(docs),cambio=new Set(),sube=[];al=true;
+    for(const[c,d]of otros){const[k,id]=parte(c);if(!TIPOS.includes(k)||!id)continue;let v;try{v=d.x?undefined:JSON.parse(d.j)}catch{continue}
+      const t=S.t[c],l=mio(c);
+      if(t!==undefined&&(t>d.t||t===d.t&&!igual(l,v)&&avance(l)>avance(v))){sube.push(c);continue}
+      if(t===d.t&&igual(l??null,v??null))continue;
+      S.t[c]=d.t;if(v===undefined)delete S[k][id];else S[k][id]=v;cambio.add(k)}
+    for(const c in S.t)if(!otros.has(c)&&!(S.t[c]===0&&otros.size))sube.push(c);
+    if(cambio.size){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('No queda espacio en este dispositivo')}cambio.forEach(fire)}
+    sube.forEach(subir);if(nube.e!=='bien')decir('bien')}
+  async function conectar(){
+    try{M=await import('./nube.js')}catch{decir('error');return}
+    M.usuario(async u=>{oido?.();oido=null;al=false;if(!u)return decir('fuera',{u:null,mail:''});decir('uniendo',{u:u.uid,mail:u.email||''});
+      try{await primera();if(nube.u===u.uid)oido=M.oir(u.uid,juntar,falla)}catch(e){falla(e)}})}
+  ACT.entrar=async()=>{if(!M){toast('Espera un segundo y toca otra vez');if(nube.e==='error'){decir('carga');conectar()}return}
+    try{await M.entrar()}catch(e){console.warn(e);const c=e?.code||'';if(!/popup-closed|cancelled-popup/.test(c))toast(c.includes('blocked')?'El navegador bloqueó la ventana de Google. Permítela y toca otra vez':c.includes('network')?'No hay conexión. Intenta en un momento':'Google no dejó entrar. Intenta otra vez')}};
+  ACT.salir=(id,el)=>{if(id==='ya'||twice(el,'salir','Toca otra vez para salir'))M?.salir()};
+  ACT.luego=()=>{localStorage.setItem(KEY+'-luego','1');render()};
+  addEventListener('online',()=>{if(nube.e==='error')conectar()});
+  setTimeout(conectar,50);
+  return{doc(p){const[k,id]=p.split('/');return{async set(v){put(k,id,()=>S[k][id]=copy(v))},async update(v){if(!S[k][id])throw{code:'invalid_argument'};put(k,id,()=>Object.assign(S[k][id],copy(v)))},async delete(){put(k,id,()=>delete S[k][id])}}},collection:k=>({onSnapshot(f){(L[k]??=[]).push(f);fire(k)}})};
 }
+let nube={e:'carga',u:null,mail:''};
+const BOTON=t=>`<button type="button" class="btn" data-a="entrar" style="margin-top:12px;width:100%">${t}</button>`;
+function cuenta(){const m=`<span style="overflow-wrap:anywhere">${esc(nube.mail)}</span>`;return'<b>Tu cuenta</b>'+({
+  bien:`<p class="soft">Tu biblioteca es la misma en todos los dispositivos donde entres con ${m}.</p><button type="button" class="link" data-a="salir">Salir de la cuenta</button>`,
+  uniendo:`<p class="soft">Conectando con ${m}. Puedes seguir leyendo, todo queda guardado aquí.</p>`,
+  ajena:`<p class="soft">Esta biblioteca es de otra cuenta. ${m} no puede abrirla.</p><button type="button" class="link" data-a="salir" data-id="ya">Usar otra cuenta</button>`,
+  error:`<p class="soft">Sin conexión con tu cuenta. Lo que hagas queda guardado aquí y se pondrá al día después.</p>`+(nube.u?'':BOTON('Intentar otra vez'))
+ }[nube.e]||`<p class="soft">Entra con Google para ver el mismo avance en tu iPad y en tu celular. Por ahora este dispositivo guarda el suyo.</p>`+BOTON('Entrar con Google'))}
+const unete=()=>nube.e!=='fuera'||localStorage.getItem(KEY+'-luego')?'':`<section><div class="card"><h3>Une tu iPad y tu celular</h3><p class="soft" style="margin-top:6px">Entra con Google en los dos y tendrás el mismo avance. Empieza por el dispositivo donde llevas la lectura.</p>${BOTON('Entrar con Google')}<button type="button" class="link" data-a="luego" style="margin-top:8px">Ahora no</button></div></section>`;
 /* ---------- Arranque ---------- */
 async function boot(old={}){
   if(VIEWS[old.tab])tab=old.tab;

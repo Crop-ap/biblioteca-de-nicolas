@@ -1,7 +1,7 @@
 # La Biblioteca de Nicolás
 
-App personal de lectura, con cronómetro, notas, reseñas, estrellas y un sello para cada libro terminado.
+App personal de lectura. Registra páginas, sesiones con cronómetro, notas, reseñas y estrellas.
 
-Los datos de lectura no están en este repositorio. Cada celular guarda los suyos, y se pueden respaldar desde "Mi año", "Cambiar metas".
+Los datos de lectura no están en este repositorio. Se guardan en cada dispositivo y, al entrar con Google, en una base privada que solo abre la cuenta del dueño.
 
 Para cambiar el ícono, reemplaza `icono-180.png`, `icono-192.png` e `icono-512.png`.
