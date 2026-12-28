@@ -660,7 +660,7 @@ function cuenta(){const m=`<span style="overflow-wrap:anywhere">${esc(nube.mail)
   ajena:`<p class="soft">Esta biblioteca es de otra cuenta. ${m} no puede abrirla.</p><button type="button" class="link" data-a="salir" data-id="ya">Usar otra cuenta</button>`,
   error:`<p class="soft">Sin conexión con tu cuenta. Lo que hagas queda guardado aquí y se pondrá al día después.</p>`+(nube.u?'':BOTON('Intentar otra vez'))
  }[nube.e]||`<p class="soft">Entra con Google para ver el mismo avance en tu iPad y en tu celular. Por ahora este dispositivo guarda el suyo.</p>`+BOTON('Entrar con Google'))}
-const unete=()=>nube.e!=='fuera'||localStorage.getItem(KEY+'-luego')?'':`<section><div class="card"><h3>Une tu iPad y tu celular</h3><p class="soft" style="margin-top:6px">Entra con Google en los dos y tendrás el mismo avance. Empieza por el dispositivo donde llevas la lectura.</p>${BOTON('Entrar con Google')}<button type="button" class="link" data-a="luego" style="margin-top:8px">Ahora no</button></div></section>`;
+const unete=()=>nube.e==='bien'?`<section style="padding-top:0"><p class="soft">Unida con ${esc(nube.mail)}</p></section>`:nube.e==='uniendo'?'<section style="padding-top:0"><p class="soft">Conectando con tu cuenta</p></section>':['error','ajena'].includes(nube.e)?`<section><div class="card" id="aviso">${cuenta()}</div></section>`:nube.e!=='fuera'||localStorage.getItem(KEY+'-luego')&&!D.sessions.length?'':`<section><div class="card"><h3>Une tu iPad y tu celular</h3><p class="soft" style="margin-top:6px">Entra con Google en los dos y tendrás el mismo avance. Empieza por el dispositivo donde llevas la lectura.</p>${BOTON('Entrar con Google')}<button type="button" class="link" data-a="luego" style="margin-top:8px">Ahora no</button></div></section>`;
 /* ---------- Arranque ---------- */
 async function boot(old={}){
   if(VIEWS[old.tab])tab=old.tab;
@@ -675,6 +675,9 @@ async function boot(old={}){
 window.claude?.hot?.snapshot?.(()=>({tab,sheet:sheet&&{name:sheet.name,a:sheet.a},star:+($('#rate')?.dataset.v||0),f:[...document.querySelectorAll('#form input,#form textarea,#form select')].map(e=>[e.id,e.value])}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 </script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+<script>if('serviceWorker'in navigator){const s=navigator.serviceWorker,tenia=!!s.controller;let nueva=false;
+const pasar=()=>{if(nueva&&!document.querySelector('dialog[open]')&&document.querySelector('#ex').hidden)location.reload()};
+s.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){pasar();r.update().catch(()=>{})}})).catch(()=>{});
+s.addEventListener('controllerchange',()=>{if(tenia){nueva=true;pasar()}})}</script>
 </body>
 </html>
