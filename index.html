@@ -225,7 +225,7 @@ const tip=()=>{const c=current(),pool=[...(c&&BOOKTIPS[c.id]||[]),...TIPS];retur
 let db=null,sample=null,tab='hoy',kind='todas',busy=false,ai='';
 const D={books:[],sessions:[],notes:[],meta:{}}, got=new Set();
 const book=id=>D.books.find(b=>b.id===id), timer=()=>D.meta.timer&&D.meta.timer.book?D.meta.timer:null;
-const conf=()=>({daily:60,goal:0,...(D.meta.ajustes||{})}), goal=()=>conf().goal||D.books.length;
+const conf=()=>{const a=D.meta.ajustes||{};return{goal:0,...a,daily:a.m40?a.daily||40:a.daily&&a.daily!==60?a.daily:40,m40:true}}, goal=()=>conf().goal||D.books.length;
 const sorted=()=>[...D.books].sort((a,b)=>(a.order??99)-(b.order??99));
 const reading=()=>sorted().filter(b=>b.status==='leyendo');
 function current(){const t=timer();return t&&book(t.book)||book(conf().current)&&book(conf().current).status==='leyendo'&&book(conf().current)||reading()[0]||null}
@@ -431,7 +431,7 @@ function says(){
   else if(m>0)l=['Vas bien. No me dejes a mitad de página.',`Te faltan ${span(Math.ceil(g-m))}. He visto pactos más difíciles.`,'Ya empezaste. Lo difícil quedó atrás.','No me mires a mí, mira la página.','Un rato más y te dejo en paz. Palabra de diablo.','Dejarlo a medias también es pecado. Uno pequeño.','Vas a buen paso. Hasta me estoy interesando.'];
   else if(!D.sessions.length)l=['Te estaba esperando. Todo buen pacto empieza por leer.','Los libros están listos. El que falta eres tú.','Pasa, siéntate. Aquí lo único que se quema es el tiempo.','Escoge un libro. La letra pequeña la leo yo.'];
   else if(gone)l=['Volviste. Los libros no guardan rencor. Yo un poco.','Retomemos. Con cinco páginas quedamos en paz.','Mira quién volvió. Te guardé la página.','Pensé que habías encontrado otra biblioteca.','No pregunto dónde estabas. Abre el libro y ya.'];
-  else if(h>=21)l=['Un capítulo antes de dormir. ¿Qué es lo peor que puede pasar?','La noche es mía. Te presto una hora para leer.','Apaga la pantalla grande y abre el libro pequeño.','A esta hora los personajes hablan más bajito. Acércate.','Todavía cabe una página en este día.'];
+  else if(h>=21)l=['Un capítulo antes de dormir. ¿Qué es lo peor que puede pasar?','La noche es mía. Te presto un rato para leer.','Apaga la pantalla grande y abre el libro pequeño.','A esta hora los personajes hablan más bajito. Acércate.','Todavía cabe una página en este día.'];
   else l=[`Llevas ${plural(s,'día','días')}. Sería una lástima caer en la tentación de parar.`,'El celular también es un pacto. Este te conviene más.','Hoy todavía no hemos hablado de libros. Empieza tú.','Tengo la eternidad para esperarte. Tú no.','Memento mori. Traducido, lee hoy.','Diez minutos. No le digas a nadie que me conformo con tan poco.'];
   const M=MUNDOS[aqui()];if(M)l=mezcla(t?M.t:m>=g?M.ok:gone?[]:M.a,l);
   return l[(Math.floor(local(today())/864e5)+sayShift)%l.length]; // cambia cada día y con cada toque
