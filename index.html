@@ -38,14 +38,19 @@ section{padding:14px max(20px,env(safe-area-inset-left,0px))}
 @keyframes respira{to{transform:translateY(-4px) rotate(.8deg)}}@keyframes parpadea{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
 @keyframes asiente{0%,60%,100%{transform:none}20%{transform:rotate(7deg)}40%{transform:rotate(-3deg)}}@keyframes salta{from{transform:scale(1.05,.94)}to{transform:translateY(-38px) scale(.97,1.05) rotate(-4deg)}}@keyframes duerme{from{transform:rotate(6deg)}to{transform:rotate(11deg) translateY(5px)}}@keyframes lee{from{transform:rotate(5deg)}to{transform:rotate(8deg)}}@keyframes niega{from{transform:rotate(-2.5deg)}to{transform:rotate(3.5deg)}}@keyframes cabiz{from{transform:rotate(9deg) translateY(4px)}to{transform:rotate(12deg) translateY(9px)}}@keyframes brinca{40%{transform:translateY(-34px) rotate(-7deg)}}@keyframes ladea{from{transform:rotate(-8deg)}to{transform:rotate(-3deg)}}
 @keyframes revela{0%,12%,88%,100%{transform:none}30%,70%{transform:translate(8px,-84px) rotate(-42deg)}}@keyframes sube{0%{opacity:0;transform:translate(-8px,14px)}30%{opacity:1}100%{opacity:0;transform:translate(16px,-34px)}}@keyframes brilla{to{transform:scale(1.16) rotate(8deg)}}@keyframes gotea{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translateY(52px)}}@keyframes hoja{0%,55%{transform:none}80%,100%{transform:scaleX(-1)}}
+.w2 .bust{transform-origin:50% 100%}.w2 .pz g{transform-box:fill-box;transform-origin:50% 50%}
+.brinca2 .bust{animation:brinca2 2.6s ease-out infinite}.tiembla2 .bust{animation:tiembla2 1.8s linear infinite}.rie .bust{animation:rie .34s ease-in-out infinite alternate}.ladea2 .bust{animation:ladea 1.1s ease-in-out infinite alternate}.trama .bust{animation:trama 1.5s ease-in-out infinite}.niega2 .bust{animation:niega2 2.2s ease-in-out infinite}.suspira .bust{animation:suspira 2.4s ease-in-out infinite alternate}
+.x-festivo .pz g{animation:confeti 1.7s linear infinite}.x-enamorado .p0 g{animation:late .7s ease-in-out infinite alternate}.x-confundido .p0 g,.x-confundido .p1 g{animation:flota 1.3s ease-in-out infinite alternate}.x-risueno .pz g,.x-guino .pz g,.x-confundido .p2 g,.x-confundido .p3 g{animation:destella .8s ease-in-out infinite}
+@keyframes brinca2{0%,30%,100%{transform:none}4%{transform:scale(1.06,.9)}11%{transform:translateY(-34px) scale(.96,1.07)}20%{transform:scale(1.04,.96)}}@keyframes tiembla2{0%,45%,100%{transform:none}5%,15%,25%,35%{transform:translateX(-5px) rotate(-1.5deg)}10%,20%,30%,40%{transform:translateX(5px) rotate(1.5deg)}}@keyframes rie{from{transform:rotate(-2deg)}to{transform:translateY(-9px) rotate(-5deg) scale(1.01,1.02)}}@keyframes trama{0%,100%{transform:none}25%{transform:translateY(5px) rotate(2deg)}50%{transform:none}75%{transform:translateY(5px) rotate(-2deg)}}@keyframes niega2{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}65%{transform:rotate(4deg)}}@keyframes suspira{from{transform:rotate(1deg)}to{transform:rotate(5deg) translateY(3px)}}
+@keyframes confeti{0%{opacity:0;transform:translateY(-46px) rotate(0)}18%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(64px) rotate(210deg)}}@keyframes late{to{transform:scale(1.28) translateY(-7px)}}@keyframes flota{to{transform:translateY(-10px) rotate(7deg)}}@keyframes destella{0%,100%{opacity:1;transform:scale(1.08)}50%{opacity:.15;transform:scale(.86)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.who{display:block;width:118px;height:136px;position:relative;isolation:isolate}.who::before{content:"";position:absolute;inset:26px 4px 0;border-radius:50% 50% 44% 46%;background:#fcebd0;z-index:-1}.who .wil{height:136px;width:auto;margin:auto}
-.top{display:grid;grid-template-columns:118px 1fr;gap:15px;align-items:center;padding-top:calc(20px + env(safe-area-inset-top,0px))}
-.say{position:relative;background:var(--cream);border-radius:18px;padding:13px 18px;font:italic 400 18px/1.35 var(--read)}.say::before{content:"";position:absolute;left:52px;top:-11px;border:12px solid transparent;border-top-width:0;border-bottom-color:var(--cream);transform:skewX(-14deg)}
+.who{display:block;width:134px;height:140px;position:relative;isolation:isolate}.who::before{content:"";position:absolute;inset:22px 5px 2px;border-radius:50% 50% 44% 46%;background:#fcebd0;z-index:-1}.who .wil{height:140px;width:140px;margin:0 -3px}
+.top{display:grid;grid-template-columns:134px 1fr;gap:15px;align-items:center;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.say{position:relative;background:var(--cream);border-radius:18px;padding:13px 18px;font:italic 400 18px/1.35 var(--read)}.say::before{content:"";position:absolute;left:58px;top:-11px;border:12px solid transparent;border-top-width:0;border-bottom-color:var(--cream);transform:skewX(-14deg)}
 .seal:active img{transform:rotate(-12deg)}.seal img{transition:transform .2s}
 .seal{width:76px;height:76px;border-radius:50%;background:#fcebd0;display:grid;place-items:center;overflow:hidden}.seal img{height:66px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:14px}.days i{display:grid;place-items:center;width:36px;height:36px;margin:5px auto 0;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:600}.days .y i{background:var(--red);border-color:var(--red);color:#fff}.days .h{font-weight:700}.days .h i{border-color:var(--ink)}
@@ -70,7 +75,7 @@ section{padding:14px max(20px,env(safe-area-inset-left,0px))}
   <div id="v-libros" hidden></div>
 <style>
 .session{--bg:#141211;--ink:#fbf4ea;--soft:#b5aba3;--line:#393330;--card:#2a2623;--btn:#fbf4ea;--onbtn:#171413;background:#141211;color:#fbf4ea;text-align:center;padding-bottom:30px;border-radius:0 0 30px 30px;padding-top:calc(24px + env(safe-area-inset-top,0px))}
-.stage{height:176px;display:grid;justify-items:center;position:relative;isolation:isolate;margin-bottom:12px}.stage::before{content:"";position:absolute;width:172px;height:172px;border-radius:50%;background:#fcebd0;z-index:-1;top:10px}.stage .wil{height:176px;color:#171413}.who .wil{color:var(--ink)}
+.stage{height:200px;display:grid;justify-items:center;position:relative;isolation:isolate;margin-bottom:12px}.stage::before{content:"";position:absolute;width:184px;height:184px;border-radius:50%;background:#fcebd0;z-index:-1;top:14px}.stage .wil{height:196px;width:196px;color:#171413}.who .wil{color:var(--ink)}
 .session .ring{width:min(250px,68vw);margin:16px auto 12px}output{display:block;font-size:58px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.big{font-size:36px;font-weight:300;line-height:1.1;letter-spacing:-.03em}
 </style>
@@ -214,9 +219,18 @@ const EXTRA={
  pregunta:'<text class="z1" x="492" y="262" font-size="104" font-family="Literata,Georgia,serif" font-weight="600" fill="#e94f3d">?</text>',
  libro:'<g class="book"><path d="M330 590q64-26 110 4 46-30 110-4v104q-64-22-110 6-46-28-110-6z" fill="#e94f3d" stroke="#0b0a0a" stroke-width="7" stroke-linejoin="round"/><path d="M343 584q56-20 97 8v94q-41-24-97-8zM537 584q-56-20-97 8v94q41-24 97-8z" fill="#fff6de" stroke="#0b0a0a" stroke-width="4"/><path class="page" d="M537 584q-56-20-97 8v94q41-24 97-8z" fill="#fcebd0" stroke="#0b0a0a" stroke-width="4"/></g>'};
 // ojo, ceja, boca, extra, gesto
-const CARA={calma:['normal','normal','normal','','respira'],feliz:['feliz','alta','sonrisa','','asiente'],fiesta:['estrella','alta','abierta','chispas','salta'],dormido:['cerrado','floja','o','zzz','duerme'],leyendo:['abajo','normal','normal','libro','lee'],bravo:['medio','brava','triste','enojo','niega'],triste:['grande','triste','triste','gota','cabizbajo'],sorpresa:['grande','alta','o','','brinca'],duda:['normal','picara','lado','pregunta','ladea'],burla:['feliz','picara','lengua','','ladea'],travieso:['normal','normal','normal','','revela'],apurado:['grande','triste','lado','sudor','tiembla']};
-function wilfredo(m,x=''){const[o,c,b,e,g]=CARA[m]||CARA.calma,[cx,cy,cr]=CEJA[c];
+const CARA={mascara:['normal','normal','normal','','revela']};
+function perfil(m,x=''){const[o,c,b,e,g]=CARA[m],[cx,cy,cr]=CEJA[c];
  return `<svg class="wil ${g}" ${x} viewBox="80 105 ${e==='libro'||e?'480':'440'} 625" aria-hidden="true"><g class="bust"><g transform="scale(.33333)"><use href="#w-head"/><use href="#w-face"/></g>${g==='revela'?DIABLO:''}<g class="mask"><g transform="scale(.33333)"><use href="#w-mask"/></g><g class="eye">${OJO[o]}</g><path class="brow" transform="translate(${cx} ${cy}) rotate(${cr} 418 338)" d="M387 351q8-17 33-20 16-1 28-3-12 11-30 13-17 1-31 10z"/>${BOCA[b]}</g></g>${EXTRA[e]||''}</svg>`}
+/* Dibujos de Nicolás. ancho, alto, centro del busto y piezas sueltas (x, y, ancho, alto, recortes) */
+const FIG={"feliz": [249, 367, 159, []], "orgulloso": [259, 372, 153, []], "pensativo": [284, 371, 149, []], "sorprendido": [248, 366, 160, []], "triste": [285, 359, 171, []], "furioso": [268, 363, 152, []], "risueno": [266, 347, 166, [205, 49, 51, 151, [[2, 2, 47, 62], [18, 96, 27, 11], [18, 116, 30, 11], [13, 130, 24, 19]]]], "guino": [319, 336, 156, [236, 111, 33, 52, [[2, 2, 21, 17], [4, 22, 27, 9], [2, 36, 23, 14]]]], "pillo": [281, 339, 141, []], "confundido": [319, 322, 135, [252, 27, 51, 97, [[7, 2, 42, 49], [2, 47, 19, 19], [22, 70, 13, 19], [12, 71, 19, 24]]]], "enamorado": [258, 323, 136, [236, 83, 57, 64, [[13, 2, 42, 42], [2, 43, 22, 19]]]], "festivo": [304, 321, 138, [-2, 21, 294, 209, [[221, 2, 23, 28], [27, 16, 25, 28], [245, 29, 44, 58], [218, 47, 16, 17], [18, 61, 16, 16], [275, 86, 17, 17], [222, 95, 25, 23], [2, 105, 37, 45], [2, 145, 15, 15], [32, 158, 27, 25], [204, 165, 20, 22], [10, 190, 18, 17]]]]};
+const ACTO={feliz:'asiente',orgulloso:'respira',pensativo:'lee',sorprendido:'brinca2',triste:'cabizbajo',furioso:'tiembla2',risueno:'rie',guino:'ladea2',pillo:'trama',confundido:'niega2',enamorado:'suspira',festivo:'salta'};
+Object.keys(FIG).forEach(k=>{for(const e of FIG[k][3].length?['','-extra']:[''])new Image().src='personaje/'+k+e+'.webp'});
+function wilfredo(m,x=''){
+  if(m==='mascara')return perfil(m,x);
+  const[w,h,c,e]=FIG[m]||FIG.orgulloso,ox=190-c,oy=376-h;
+  const ex=e.length?e[4].map((q,i)=>`<svg class="pz p${i%4}" x="${ox+e[0]+q[0]}" y="${oy+e[1]+q[1]}" width="${q[2]}" height="${q[3]}" viewBox="${q.join(' ')}" overflow="visible"><g style="animation-delay:${(-i*.37).toFixed(2)}s"><svg x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" viewBox="${q.join(' ')}"><image href="personaje/${m}-extra.webp" width="${e[2]}" height="${e[3]}"/></svg></g></svg>`).join(''):'';
+  return `<svg class="wil w2 ${ACTO[m]} x-${m}" ${x} viewBox="0 0 380 380" aria-hidden="true"><g class="bust"><image href="personaje/${m}.webp" x="${ox}" y="${oy}" width="${w}" height="${h}"/></g>${ex}</svg>`}
 /* ---------- El bibliotecario ---------- */
 let sayShift=0;
 const BOOKSAY={"hp": "Un colegio lleno de magia y yo aquí, sellando libros.", "sombra": "Barcelona, niebla y un libro misterioso. Me siento en casa.", "iliada": "Aquiles está de mal genio. Yo le daría su espacio.", "odisea": "Ulises va tarde a casa. Tú no llegues tarde al libro.", "choque": "Muchos reyes y una sola silla. Yo traje la mía.", "rubicon": "Hay ríos que se cruzan una sola vez. Las páginas, igual."};
@@ -235,15 +249,15 @@ function says(){
 const gapDays=()=>{const l=D.sessions.map(x=>x.day).sort().pop();return l?Math.round((local(today())-local(l))/864e5):-1};
 function mood(line){
   const m=minutes(today()),h=new Date().getHours(),g=gapDays();
-  if(timer())return timer().start?'leyendo':'dormido';
-  if(m>=conf().daily)return line.includes('máscara')?'travieso':'fiesta';
+  if(timer())return timer().start?'pensativo':'confundido';
+  if(m>=conf().daily)return line.includes('máscara')?'pillo':'festivo';
   if(m>0)return'feliz';
-  if(g>4)return'bravo';if(g>1)return'triste';
-  if(h>=23||h<5)return'dormido';
-  if(g===1&&h>=19)return'apurado';
-  return'calma';
+  if(g>4)return'furioso';if(g>1)return'triste';
+  if(h>=23||h<5)return'pillo';
+  if(g===1&&h>=19)return'sorprendido';
+  return'orgulloso';
 }
-const VCARA=['duda','bravo','triste','duda','feliz','fiesta'];
+const VCARA=['pensativo','furioso','triste','orgulloso','feliz','enamorado'];
 const VERDICT=['','Al infierno con él','Se queda en el purgatorio','Ni cielo ni infierno','Se ganó su lugar','Por este se vende el alma'];
 /* ---------- Vistas ---------- */
 function vHoy(){
@@ -270,7 +284,7 @@ function vLeer(){
   const b=current(),t=timer(),n=next();
   if(!b){$('#v-leer').innerHTML=`<section style="padding-top:calc(30px + env(safe-area-inset-top,0px))"><h1>Elige un libro para empezar</h1><p class="soft" style="margin:10px 0 20px">${n?'En tu lista sigue '+esc(n.title)+'.':'Agrega un libro a tu biblioteca.'}</p>${n?`<div style="width:170px;margin-bottom:22px">${cover(n)}</div>`:''}<button class="btn" data-a="${n?'start':'edit'}" data-id="${n?esc(n.id):''}">${n?'Empezar este libro':'Agregar libro'}</button></section>`;return}
   const list=D.sessions.filter(s=>s.book===b.id),p=pace(list)||pace(D.sessions),left=b.pages?b.pages-(b.page||0):0,h=p&&left?left/p:0,days=h?Math.ceil(h*60/conf().daily):0,last=D.notes.filter(x=>x.book===b.id).sort((a,c)=>c.at-a.at)[0];
-  $('#v-leer').innerHTML=`<section class="session"><div class="stage">${wilfredo(!t?'calma':t.start?'leyendo':'dormido')}</div><h2>${esc(b.title)}</h2><p class="soft" style="margin-top:5px">Página ${b.page||0}${b.pages?' de '+b.pages:''}</p>${ring(prog(t),`<output id="clock">${hms(secs(t))}</output><p class="soft" id="left">${leftTxt(t)}</p>`)}
+  $('#v-leer').innerHTML=`<section class="session"><div class="stage">${wilfredo(!t?'orgulloso':t.start?'pensativo':'confundido')}</div><h2>${esc(b.title)}</h2><p class="soft" style="margin-top:5px">Página ${b.page||0}${b.pages?' de '+b.pages:''}</p>${ring(prog(t),`<output id="clock">${hms(secs(t))}</output><p class="soft" id="left">${leftTxt(t)}</p>`)}
    <div class="row" style="justify-content:center">${!t?'<button class="btn" data-a="play">Empezar sesión</button>':`<button class="btn alt" data-a="${t.start?'pause':'play'}">${t.start?'Pausar':'Continuar'}</button><button class="btn" data-a="stop">Terminar</button>`}</div>${t?'<button class="btn bad" data-a="drop">Descartar esta sesión</button>':''}</section>
   <section style="padding-top:20px"><div class="two"><button class="btn alt" data-a="page" data-id="${esc(b.id)}">Anotar página</button><button class="btn alt" data-a="note" data-id="${esc(b.id)}">Guardar frase</button></div></section>
   ${last&&!t?`<section><p class="soft">Lo último que anotaste</p>${noteCard(last,0)}</section>`:''}
@@ -281,7 +295,7 @@ const noteCard=(n,ed=1)=>`<article class="note ${n.kind==='frase'?'f':''}">${n.s
 function vNotas(){
   $('#kinds').innerHTML=[['todas','Todas'],...Object.entries(KIND)].map(([k,l])=>`<button data-a="kind" data-id="${k}" aria-pressed="${k===kind}">${l}</button>`).join('');
   const q=$('#find').value.trim().toLowerCase(),list=D.notes.filter(n=>(kind==='todas'||n.kind===kind)&&(!q||(n.text+' '+(book(n.book)?.title||'')).toLowerCase().includes(q))).sort((a,b)=>b.at-a.at);
-  $('#notes').innerHTML=list.map(n=>noteCard(n)).join('')||`<div class="stage" style="margin-top:24px">${wilfredo(D.notes.length?'duda':'calma')}</div><p class="soft" style="padding:6px 0;text-align:center">${D.notes.length?'Nada coincide con tu búsqueda.':'Aquí vivirán tus frases favoritas, tus notas y tus reseñas. La primera puede salir de la próxima sesión.'}</p>`;
+  $('#notes').innerHTML=list.map(n=>noteCard(n)).join('')||`<div class="stage" style="margin-top:24px">${wilfredo(D.notes.length?'confundido':'pensativo')}</div><p class="soft" style="padding:6px 0;text-align:center">${D.notes.length?'Nada coincide con tu búsqueda.':'Aquí vivirán tus frases favoritas, tus notas y tus reseñas. La primera puede salir de la próxima sesión.'}</p>`;
 }
 function vAnio(){
   const Y=yearNo(),T=today(),S=D.sessions.filter(s=>s.day.startsWith(Y+'-')),pre=T<Y+'-01-01',done=D.books.filter(b=>b.status==='leido'),g=goal(),daily=conf().daily;
@@ -303,7 +317,7 @@ function render(){
 }
 setInterval(()=>{const t=timer(),e=$('#clock');if(e&&t&&t.start){e.textContent=hms(secs(t));$('#left').textContent=leftTxt(t);const a=$('#v-leer #arc');a.removeAttribute('style');a.setAttribute('stroke-dasharray',Math.min(100,prog(t)*100).toFixed(2)+' 200')}},1000);
 function bravo(min,pages){const e=$('#ex'),m=minutes(today()),s=streak(),full=m>=conf().daily;
-  e.innerHTML=`${wilfredo(full?'fiesta':'feliz','style="height:min(40vh,300px)"')}<h2 style="margin-top:20px">${min?span(min)+' y ':''}${plural(pages,'página','páginas')}</h2><p style="font:italic 400 19px/1.35 var(--read);max-width:30ch">${full?'Meta cumplida. Me quito los cuernos ante ti.':`Te faltan ${span(Math.ceil(conf().daily-m))} para la meta de hoy.`}</p><p style="font-weight:600">${plural(s,'día seguido','días seguidos')} leyendo</p><button class="btn" data-a="exok">Seguir</button>`;e.hidden=false;e.querySelector('button').focus()}
+  e.innerHTML=`${wilfredo(full?'festivo':['feliz','guino','risueno'][D.sessions.length%3],'style="height:min(44vh,340px);width:min(44vh,340px)"')}<h2 style="margin-top:20px">${min?span(min)+' y ':''}${plural(pages,'página','páginas')}</h2><p style="font:italic 400 19px/1.35 var(--read);max-width:30ch">${full?'Meta cumplida. Me quito los cuernos ante ti.':`Te faltan ${span(Math.ceil(conf().daily-m))} para la meta de hoy.`}</p><p style="font-weight:600">${plural(s,'día seguido','días seguidos')} leyendo</p><button class="btn" data-a="exok">Seguir</button>`;e.hidden=false;e.querySelector('button').focus()}
 function exLibris(b){b=book(b.id)||b;const e=$('#ex');e.innerHTML=`<img src="sello-tinta.png" alt=""><b style="font-size:25px;letter-spacing:-.01em;transform:rotate(-2deg)">Memento mori</b><h2 style="margin-top:18px">${esc(b.title)}</h2><p style="font:italic 400 19px/1.3 var(--read)">${VERDICT[b.stars||0]}</p><button class="btn" data-a="exok">Ponerlo en el estante</button>`;e.hidden=false;e.querySelector('button').focus()}
 
 /* ---------- Hojas ---------- */
@@ -313,7 +327,7 @@ const head=(t,s='')=>`<div class="row"><h2 class="grow">${t}</h2><button type="b
 const foot=t=>`<p class="err" role="alert" hidden></p><button class="btn">${t}</button>`;
 const inp=(id,l,v='',x='')=>`<label>${l}<input id="${id}" value="${esc(v)}" ${x}></label>`, N='type="number" inputmode="numeric" min="0"';
 const area=(id,l,v='',p='')=>`<label>${l}<textarea id="${id}" rows="4" placeholder="${esc(p)}">${esc(v)}</textarea></label>`;
-const rate=n=>`<div><b>Tu calificación</b><div class="rate" id="rate" data-v="${n||0}">${[1,2,3,4,5].map(i=>`<button type="button" data-a="star" data-id="${i}" class="${i<=n?'on':''}" aria-label="${plural(i,'estrella','estrellas')}">★</button>`).join('')}</div><div id="face" style="height:150px;display:grid;justify-items:center;color:var(--ink)">${wilfredo(VCARA[n||0],'style="height:150px"')}</div><p id="verdict" style="text-align:center;font:italic 400 18px/1.3 var(--read);min-height:24px">${VERDICT[n||0]}</p></div>`;
+const rate=n=>`<div><b>Tu calificación</b><div class="rate" id="rate" data-v="${n||0}">${[1,2,3,4,5].map(i=>`<button type="button" data-a="star" data-id="${i}" class="${i<=n?'on':''}" aria-label="${plural(i,'estrella','estrellas')}">★</button>`).join('')}</div><div id="face" style="height:150px;display:grid;justify-items:center;color:var(--ink)">${wilfredo(VCARA[n||0],'style="height:150px;width:150px"')}</div><p id="verdict" style="text-align:center;font:italic 400 18px/1.3 var(--read);min-height:24px">${VERDICT[n||0]}</p></div>`;
 const ASK=['¿Qué pasó en lo que leíste? Cuéntalo en una frase, sin mirar','¿Qué personaje cambió hoy y por qué?','¿Qué crees que va a pasar ahora?','¿Qué imagen o idea se te quedó?'];
 
 async function record(b,to,sec,extra,mood){ // guarda sesión, avance del libro y recuerdo
@@ -372,7 +386,7 @@ let armed='';const twice=(el,k,t)=>{if(armed===k){armed='';return true}armed=k;e
 const seal={};
 const ACT={
   tab:id=>go(id),close,kind(id){kind=id;vNotas()},tip(){tipShift++;tipOpen=true;vHoy()},seal(){ // cada toque, un gesto distinto y una frase nueva
-  const L=['burla','sorpresa','travieso','feliz','duda','fiesta'],k=L[seal.n=((seal.n??-1)+1)%L.length];sayShift++;const l=says();$('#say').textContent=l;$('#who').innerHTML=wilfredo(k);
+  const L=['guino','risueno','mascara','sorprendido','enamorado','pillo','confundido','festivo'],k=L[seal.n=((seal.n??-1)+1)%L.length];sayShift++;const l=says();$('#say').textContent=l;$('#who').innerHTML=wilfredo(k);
   clearTimeout(seal.t);seal.t=setTimeout(()=>{if(tab==='hoy'&&$('#who'))$('#who').innerHTML=wilfredo(mood(l))},3400)},shelf(id){shelf=id;vLibros()},mood(id,el){const m=$('#mood');m.dataset.v=m.dataset.v===id?'':id;[...m.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===m.dataset.v))},exok(){$('#ex').hidden=true},ai:askClaude,
   book:id=>open('book',id),start:id=>open('start',id),page:id=>open('page',id),done:id=>open('done',id),edit:id=>open('edit',id),conf:()=>open('conf'),stop:()=>open('stop'),
   note:(id,el)=>open('note',id,el.dataset.note),
@@ -386,7 +400,7 @@ const ACT={
   rm(id,el){if(twice(el,'rm'+id,'Toca otra vez para quitarlo'))save(async()=>{if(timer()?.book===id)await db.doc('meta/timer').delete();await db.doc('books/'+id).delete()},'Libro retirado').then(k=>k&&close())},
   rmnote(id,el){if(twice(el,'n'+id,'Toca otra vez para borrarla'))save(()=>db.doc('notes/'+id).delete(),'Nota borrada').then(k=>k&&close())},
   async backup(){const f=new File([localStore.dump()],'biblioteca-'+today()+'.json',{type:'application/json'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
-  star(id){const r=$('#rate');r.dataset.v=id;$('#verdict').textContent=VERDICT[id];$('#face').innerHTML=wilfredo(VCARA[id],'style="height:150px"');[...r.children].forEach((b,i)=>b.classList.toggle('on',i<id))},
+  star(id){const r=$('#rate');r.dataset.v=id;$('#verdict').textContent=VERDICT[id];$('#face').innerHTML=wilfredo(VCARA[id],'style="height:150px;width:150px"');[...r.children].forEach((b,i)=>b.classList.toggle('on',i<id))},
   color(id,el){$('#col').dataset.v=id;[...$('#col').children].forEach(b=>b.style.boxShadow=b===el?'0 0 0 3px var(--bg),0 0 0 6px var(--red)':'')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.id||'',b)});
