@@ -1,0 +1,6 @@
+{"hp":{"title":"Harry Potter y la piedra filosofal","author":"J. K. Rowling","color":"#74212c","status":"pendiente","order":1,"page":0,"pages":0},
+"sombra":{"title":"La sombra del viento","author":"Carlos Ruiz Zafón","color":"#31465f","status":"pendiente","order":2,"page":0,"pages":0},
+"iliada":{"title":"La Ilíada","author":"Homero","color":"#9a5a24","status":"pendiente","order":3,"page":0,"pages":0},
+"odisea":{"title":"La Odisea","author":"Homero","color":"#1f6472","status":"pendiente","order":4,"page":0,"pages":0},
+"choque":{"title":"Choque de reyes","author":"George R. R. Martin","color":"#4b4a52","status":"pendiente","order":5,"page":0,"pages":0},
+"rubicon":{"title":"Rubicón","author":"Santiago Posteguillo","color":"#8f2f22","status":"pendiente","order":6,"page":0,"pages":0,"buy":true,"release":"2027-04-13"}}
